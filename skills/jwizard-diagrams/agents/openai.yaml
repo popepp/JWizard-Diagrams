@@ -1,0 +1,4 @@
+interface:
+  display_name: "JWizard 流程圖"
+  short_description: "整理需求、繪製多層泳道圖、按節點修訂及檢查可編輯圖檔的發布內容"
+  default_prompt: "使用 $jwizard-diagrams 把這份流程整理成可編輯的分層泳道圖，逐頁檢查及加上 JWizard 水印。"

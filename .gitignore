@@ -1,0 +1,24 @@
+# Allow public project files only.
+*
+!/.gitignore
+!/README.md
+!/package.json
+!/web/
+!/web/*.js
+!/web/ui.css
+!/web/index.html
+!/examples/
+!/examples/workshop.drawio
+!/examples/roles.png
+!/docs/
+!/docs/workflow.md
+!/docs/release.md
+!/scripts/
+!/scripts/release.js
+!/tests/
+!/tests/core.test.js
+!/skills/
+!/skills/jwizard-diagrams/
+!/skills/jwizard-diagrams/SKILL.md
+!/skills/jwizard-diagrams/agents/
+!/skills/jwizard-diagrams/agents/openai.yaml

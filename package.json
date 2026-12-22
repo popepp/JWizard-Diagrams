@@ -1,0 +1,13 @@
+{
+  "name": "jwizard-diagrams",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline swimlane planner, draw.io checks and AI handoff kit",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "release": "node scripts/release.js"
+  }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob: 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>JWizard Diagrams · 流程圖工作台</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316314d'/%3E%3Cpath d='M11 8H24M20 8V20A6 6 0 0 1 8 20' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="ui.css" />
+    <script src="core.js" defer></script>
+    <script src="inspect.js" defer></script>
+    <script src="ui.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><b>J</b>JWizard <span>Diagrams</span></div>
+      <nav>
+        <button id="plan" aria-pressed="true">流程編輯</button
+        ><button id="review" aria-pressed="false">圖檔檢查</button>
+      </nav>
+      <div class="grow"></div>
+      <a href="../examples/workshop.drawio" download>原生範例 ↗</a><button id="new">新專案</button
+      ><button id="open">開啟專案</button><button id="save" class="mint">另存專案</button>
+    </header>
+    <main>
+      <div id="studio">
+        <section class="bar">
+          <div id="pages"></div>
+          <button id="add" title="新增一頁">＋ 加頁</button><span class="grow"></span
+          ><button id="undo">↶ 復原</button><button id="redo">↷ 重做</button>
+        </section>
+        <div class="layout">
+          <section class="panel edit">
+            <div class="line">
+              <span class="kicker">01　流程清單</span><span class="grow"></span
+              ><button id="clear" class="quiet">清空</button
+              ><button id="remove" class="quiet">刪頁</button>
+            </div>
+            <label>頁面名稱<input id="title" maxlength="36" autocomplete="off" /></label>
+            <label
+              >代碼　|　角色　|　步驟　|　下一步<textarea
+                id="rows"
+                wrap="off"
+                spellcheck="false"
+                maxlength="8000"
+              ></textarea>
+            </label>
+            <div class="line">
+              <button id="step">＋ 新步驟</button><button id="branch">◇ 新判斷</button
+              ><span class="grow"></span><button id="example" class="quiet">還原範例</button>
+            </div>
+            <details>
+              <summary>如何填寫分支與回線？</summary>
+              <p>
+                首行為起點。每行四欄，使用半形 | 分隔。代碼由英文字母開頭，可加數字、底線或連字號。終點填
+                -。按預覽圖上的步驟即可定位。
+              </p>
+              <pre>
+A | 作者 | 交稿 | B
+B | 編輯 | 通過？ | 是:C, 否:A
+C | 作者 | 完成 | -</pre
+              >
+              <p>一頁最多 22 步，建議每頁 4–8 步。過長的支線另開子頁。虛線代表回線或跨欄連線。</p>
+            </details>
+            <div class="line actions">
+              <button class="primary" id="prompt">生成 AI 繪圖指令</button
+              ><button id="mermaid">Mermaid</button>
+            </div>
+            <p class="muted">
+              只在目前分頁編輯，關閉前請另存 JSON。AI 指令由你檢查後貼到 Next AI Draw.io。
+            </p>
+          </section>
+          <section class="panel preview">
+            <div class="line tools">
+              <span class="kicker">02　即時預覽</span><span class="grow"></span
+              ><button id="fit" class="quiet">原尺寸</button><button id="svg">SVG</button
+              ><button id="png">PNG</button><button id="print">全部列印</button>
+            </div>
+            <div id="canvas"></div>
+            <div id="checks" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+      <section id="inspector" hidden>
+        <div class="layout">
+          <section class="panel edit">
+            <span class="kicker">01　載入原生圖</span>
+            <h1>逐頁檢查</h1>
+            <p>選擇 .drawio 或 XML 檔。程式只在瀏覽器讀取，不會改寫圖檔。支援壓縮及未壓縮的原生頁面。</p>
+            <label
+              >私人敏感詞，每行一個<textarea
+                id="terms"
+                rows="4"
+                maxlength="2000"
+                placeholder="只在本次檢查使用"
+                spellcheck="false"
+              ></textarea>
+            </label>
+            <button id="inspect" class="primary">選擇圖檔</button>
+            <button id="again" disabled>重新檢查</button>
+            <p class="muted">
+              報告只作初篩。嵌入圖片、不可見的物件、跨頁跳轉和實際水印位置仍須人工覆核。檢查畫面可能包含原文。
+            </p>
+            <button id="compare" disabled>與修訂版比較</button> <button id="forget">清除檢查資料</button>
+          </section>
+          <section class="panel findings">
+            <div class="line">
+              <span class="kicker">02　檢查結果</span><span class="grow"></span
+              ><button id="report" disabled>匯出摘要</button>
+            </div>
+            <div id="diff"></div>
+            <div id="results"></div>
+          </section>
+        </div>
+      </section>
+      <footer>JWizard Diagrams　·　離線工作台　/　<a href="../docs/workflow.md">工作流程</a></footer>
+    </main>
+    <dialog id="dialog">
+      <div class="line">
+        <h2 id="modalTitle"></h2>
+        <span class="grow"></span><button id="close">關閉</button>
+      </div>
+      <p id="help"></p>
+      <textarea id="output" rows="13" readonly></textarea>
+      <div class="line">
+        <button id="copy" class="primary">複製</button><button id="text">下載文字</button>
+      </div>
+    </dialog>
+    <input type="file" id="project" accept=".json" hidden />
+    <input type="file" id="revision" accept=".drawio,.xml" hidden />
+    <input type="file" id="native" accept=".drawio,.xml" hidden />
+    <div id="notice" role="status" hidden></div>
+    <div id="paper"></div>
+  </body>
+</html>
